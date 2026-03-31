@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gerador de Ícones</title>
+    <style>
+        body {
+            font-family: monospace;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        .icon {
+            display: inline-block;
+            margin: 10px;
+            text-align: center;
+        }
+        canvas {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 20%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        code {
+            display: block;
+            margin-top: 5px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Gerador de Ícones para PWA</h1>
+    <p>Clique com botão direito em cada ícone para salvar</p>
+    
+    <div id="icons"></div>
+    
+    <script>
+        const sizes = [72, 96, 128, 144, 152, 192, 384, 512];
+        const container = document.getElementById('icons');
+        
+        sizes.forEach(size => {
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            canvas.style.width = '80px';
+            canvas.style.height = '80px';
+            
+            const ctx = canvas.getContext('2d');
+            
+            // Fundo gradiente
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#667eea');
+            gradient.addColorStop(1, '#764ba2');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, size, size);
+            
+            // Texto
+            ctx.fillStyle = 'white';
+            ctx.font = `bold ${size * 0.4}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('🌡️', size/2, size/2);
+            
+            // Criar elemento
+            const div = document.createElement('div');
+            div.className = 'icon';
+            div.appendChild(canvas);
+            
+            const code = document.createElement('code');
+            code.textContent = `${size}x${size}`;
+            div.appendChild(code);
+            
+            container.appendChild(div);
+        });
+    </script>
+</body>
+</html>
